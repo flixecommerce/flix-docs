@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lali Sports · Planejamento de dezembro (9 a 22/12)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b0d12;
+    --panel: #151923;
+    --line: #232a38;
+    --text: #e8ebf2;
+    --muted: #8b93a7;
+    --p1: #f5a524;
+    --p2: #38bdf8;
+    --p3: #f43f5e;
+    --p4: #a3e635;
+    --p5: #c084fc;
+    --p6: #64748b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Space Grotesk", system-ui, sans-serif;
+    line-height: 1.55;
+    padding: 40px 20px 80px;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; }
+  header { border-bottom: 1px solid var(--line); padding-bottom: 24px; margin-bottom: 32px; }
+  .kicker { font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--muted); letter-spacing: .08em; text-transform: uppercase; }
+  h1 { font-size: 34px; margin: 8px 0 8px; font-weight: 700; }
+  .sub { color: var(--muted); margin: 0; }
+  .meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+  .meta span { font-family: "JetBrains Mono", monospace; font-size: 12px; border: 1px solid var(--line); padding: 6px 10px; border-radius: 999px; color: var(--muted); }
+  section { margin-bottom: 48px; }
+  h2 { font-size: 22px; margin: 0 0 16px; font-weight: 700; }
+  h2 .n { font-family: "JetBrains Mono", monospace; color: var(--muted); font-size: 14px; margin-right: 10px; }
+  h3 { font-size: 16px; margin: 0 0 8px; font-weight: 700; }
+
+  .phase { background: var(--panel); border-left: 4px solid var(--c); border-radius: 10px; padding: 16px 18px; margin-bottom: 12px; }
+  .phase.p1 { --c: var(--p1); } .phase.p2 { --c: var(--p2); } .phase.p3 { --c: var(--p3); }
+  .phase.p4 { --c: var(--p4); } .phase.p5 { --c: var(--p5); } .phase.p6 { --c: var(--p6); }
+  .phase .dates { font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--c); margin-bottom: 4px; }
+  .phase p { margin: 4px 0 0; color: var(--text); }
+
+  .cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+  .cal .dow { font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--muted); text-align: center; padding: 4px 0; }
+  .cal .c { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; min-height: 64px; padding: 8px; font-size: 13px; }
+  .cal .c .d { font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--muted); }
+  .cal .c .t { font-size: 12px; margin-top: 4px; }
+  .cal .c.empty { background: transparent; border-style: dashed; }
+  .cal .c.p1 { border-color: var(--p1); background: rgba(245,165,36,.08); }
+  .cal .c.p2 { border-color: var(--p2); background: rgba(56,189,248,.08); }
+  .cal .c.p3 { border-color: var(--p3); background: rgba(244,63,94,.12); }
+  .cal .c.p4 { border-color: var(--p4); background: rgba(163,230,53,.08); }
+  .cal .c.p5 { border-color: var(--p5); background: rgba(192,132,252,.08); }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 14px; font-size: 13px; color: var(--muted); }
+  .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+
+  .day { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; margin-bottom: 14px; }
+  .day .head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 10px; }
+  .day .date { font-family: "JetBrains Mono", monospace; color: var(--p2); font-size: 13px; }
+  .day h3 { margin: 0; }
+  .ch { display: grid; grid-template-columns: 110px 1fr; gap: 10px; padding: 8px 0; border-top: 1px dashed var(--line); font-size: 15px; }
+  .ch:first-of-type { border-top: 0; }
+  .ch-label { font-family: "JetBrains Mono", monospace; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); padding-top: 3px; }
+  .ch-label.vip { color: var(--p5); }
+  .ch-label.stories { color: var(--p2); }
+  .ch-label.feed { color: var(--p4); }
+  .ch-label.trafego { color: var(--p1); }
+
+  .checklist { list-style: none; padding: 0; margin: 0; }
+  .checklist li { position: relative; padding: 10px 0 10px 34px; border-bottom: 1px solid var(--line); }
+  .checklist li::before { content: ""; position: absolute; left: 0; top: 13px; width: 16px; height: 16px; border: 1.5px solid var(--muted); border-radius: 4px; }
+  .checklist li.done::before { background: var(--p4); border-color: var(--p4); }
+  .checklist li.done::after { content: "✓"; position: absolute; left: 3px; top: 9px; color: var(--bg); font-weight: 700; font-size: 13px; }
+  .checklist li.done { color: var(--muted); }
+  .checklist .tag { font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--p1); margin-left: 6px; }
+
+  .rules { background: var(--panel); border-radius: 12px; border: 1px solid var(--line); padding: 6px 18px; }
+  .rule { padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .rule:last-child { border-bottom: 0; }
+  .rule b { color: var(--p2); }
+
+  .formula { background: var(--panel); border: 1px solid var(--p1); border-radius: 12px; padding: 18px 20px; margin: 12px 0; font-family: "JetBrains Mono", monospace; font-size: 14px; }
+  .formula div { margin: 6px 0; }
+  .formula .k { color: var(--p1); }
+
+  table { width: 100%; border-collapse: collapse; font-size: 14px; background: var(--panel); border-radius: 10px; overflow: hidden; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-family: "JetBrains Mono", monospace; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 500; }
+  td.num { font-family: "JetBrains Mono", monospace; white-space: nowrap; }
+
+  .callout { background: var(--panel); border-left: 4px solid var(--p1); border-radius: 10px; padding: 14px 18px; margin: 14px 0; }
+  .callout.ok { border-left-color: var(--p4); }
+  .callout p { margin: 0; }
+
+  .closing { border-top: 1px solid var(--line); padding-top: 24px; color: var(--muted); font-size: 14px; }
+
+
+  .func { font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--p1); border: 1px solid var(--line); border-radius: 999px; padding: 3px 8px; white-space: nowrap; }
+  .day .head { flex-wrap: wrap; }
+  .copy { color: var(--text); }
+  .copy i { color: var(--muted); }
+  .step { display: block; margin-top: 2px; }
+  .copybox { background: #0f1420; border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin: 10px 0; font-size: 14px; }
+  .copybox b { color: var(--p2); }
+  .copybox .lbl { font-family: "JetBrains Mono", monospace; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); display: block; margin-bottom: 4px; }
+  .ref { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin-bottom: 12px; }
+  .ref a { color: var(--p2); }
+  .ref h3 { margin-bottom: 4px; }
+  .small { color: var(--muted); font-size: 13px; }
+  footer { margin-top: 40px; font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">Flix · Planejamento de campanha</div>
+  <h1>Lali Sports · dezembro</h1>
+  <p class="sub">Antecipação e lançamento das peças, com revezamento entre Mari e Van no Instagram.</p>
+  <div class="meta">
+    <span>Período: 9 a 22/12/2026</span>
+    <span>Instagram: @use.lalisports</span>
+    <span>Lançamento: 14/12, segunda, 12h</span>
+    <span>Canal de compra: direct e WhatsApp</span>
+  </div>
+</header>
+
+
+<!-- 01 DECISÕES -->
+<section>
+  <h2><span class="n">01</span>Decisões</h2>
+
+  <h3>Já decidido</h3>
+  <ul class="checklist">
+    <li class="done">Lançamento das peças em 14/12, segunda-feira, às 12h. O meio-dia deixa a manhã de segunda para lembrar as pessoas de que a abertura é hoje.</li>
+    <li class="done">A antecipação começa hoje, 9/12, sem esperar a chegada das peças.</li>
+    <li class="done">Cadência inicial no modo full. O ritmo será ajustado na reunião de 22/12, conforme o que as sócias conseguirem sustentar.</li>
+    <li class="done">Mari e Van revezam a produção por semana, com um guideline único: mesmo formato, mesma forma de postar e mesma voz.</li>
+    <li class="done">O conteúdo nasce no grupo VIP. No dia seguinte, o mesmo conteúdo vai para os stories do Instagram com aviso de data e hora.</li>
+    <li class="done">Cada peça é testada em treino e apresentada em review. O treino do dia define a peça que aparece no conteúdo.</li>
+    <li class="done">Compra acontece por direct e WhatsApp. O site fica fora desta campanha até estar pronto.</li>
+    <li class="done">Impulsionamento pelo botão Promover do Instagram, com objetivo de visualizações no perfil. O objetivo é entender o que performa para a Lali e modular os próximos impulsionamentos. Tráfego profissional não entra em dezembro.</li>
+    <li class="done">Público do impulsionamento: mulheres de 30 a 55 anos com interesse em fitness. Começa geolocalizado no estado de São Paulo.</li>
+    <li class="done">O investimento em impulsionamento é pago pelas sócias.</li>
+    <li class="done">Próxima reunião em 22/12, às 10h30.</li>
+    <li class="done">A coleção de fevereiro fica fora deste planejamento.</li>
+  </ul>
+
+  <h3 style="margin-top:24px">Em aberto</h3>
+  <ul class="checklist">
+    <li>Investimento mensal em impulsionamento: confirmar entre R$ 800 e R$ 1.000. Este número define a divisão da seção 05.</li>
+    <li>Regra da meia de cano alto: as primeiras <b>X</b> compras ganham a meia. Definir X e o valor mínimo de pedido para ganhar o brinde.</li>
+    <li>Oferta e preço da campanha de lançamento. Depende do cenário que as sócias fecharem a partir da proposta desta seção.</li>
+  </ul>
+</section>
+
+<!-- 02 CALENDÁRIO -->
+<section>
+  <h2><span class="n">02</span>Calendário</h2>
+  <div class="cal">
+    <div class="dow">SEG</div><div class="dow">TER</div><div class="dow">QUA</div><div class="dow">QUI</div><div class="dow">SEX</div><div class="dow">SÁB</div><div class="dow">DOM</div>
+
+    <div class="c empty"></div>
+    <div class="c empty"></div>
+    <div class="c p1"><div class="d">9</div><div class="t">Início da antecipação</div></div>
+    <div class="c p1"><div class="d">10</div><div class="t">Antecipação</div></div>
+    <div class="c p2"><div class="d">11</div><div class="t">Antecipação</div></div>
+    <div class="c p2"><div class="d">12</div><div class="t">Antecipação</div></div>
+    <div class="c p2"><div class="d">13</div><div class="t">Véspera</div></div>
+
+    <div class="c p3"><div class="d">14</div><div class="t">Lançamento 12h</div></div>
+    <div class="c p4"><div class="d">15</div><div class="t">Pós-lançamento</div></div>
+    <div class="c p4"><div class="d">16</div><div class="t">Prova social</div></div>
+    <div class="c p4"><div class="d">17</div><div class="t">Prova social</div></div>
+    <div class="c p4"><div class="d">18</div><div class="t">Prova social</div></div>
+    <div class="c p4"><div class="d">19</div><div class="t">Prova social</div></div>
+    <div class="c p4"><div class="d">20</div><div class="t">Fim do impulsionamento</div></div>
+
+    <div class="c p5"><div class="d">21</div><div class="t">Fechamento</div></div>
+    <div class="c p5"><div class="d">22</div><div class="t">Reunião 10h30</div></div>
+    <div class="c empty"></div>
+    <div class="c empty"></div>
+    <div class="c empty"></div>
+    <div class="c empty"></div>
+    <div class="c empty"></div>
+  </div>
+  <div class="legend">
+    <span><i style="background:var(--p1)"></i>Fase 1: chegada e teste</span>
+    <span><i style="background:var(--p2)"></i>Fase 2: antecipação</span>
+    <span><i style="background:var(--p3)"></i>Fase 3: lançamento</span>
+    <span><i style="background:var(--p4)"></i>Fase 4: pós-lançamento</span>
+    <span><i style="background:var(--p5)"></i>Fase 5: fechamento</span>
+  </div>
+</section>
+
+<!-- 03 FASES -->
+<section>
+  <h2><span class="n">03</span>Fases</h2>
+  <div class="phase p1">
+    <div class="dates">FASE 1 · 9 a 10/12</div>
+    <h3>Início da antecipação e teste</h3>
+    <p>A antecipação começa hoje, 9/12, com ou sem as peças prontas: anúncio do lançamento de 14/12 às 12h e gravação do processo de lavagem e teste. Impulsionamento de teste nos primeiros conteúdos publicados, para ver quais chamam mais atenção.</p>
+  </div>
+  <div class="phase p2">
+    <div class="dates">FASE 2 · 11 a 13/12</div>
+    <h3>Antecipação intensa</h3>
+    <p>Reviews diários no grupo VIP e nos stories. Escolha dos 3 posts para o impulsionamento. Início da campanha de visualizações em 11/12.</p>
+  </div>
+  <div class="phase p3">
+    <div class="dates">FASE 3 · 14/12</div>
+    <h3>Lançamento às 12h</h3>
+    <p>Abertura das vendas por direct e WhatsApp. Stories com link para o grupo VIP para quem está fora dele.</p>
+  </div>
+  <div class="phase p4">
+    <div class="dates">FASE 4 · 15 a 20/12</div>
+    <h3>Pós-lançamento e prova social</h3>
+    <p>Compras postadas com autorização. Fotos entregando a peça. Vídeo embalando o pedido. Respostas às dúvidas no stories. Fim do impulsionamento em 20/12.</p>
+  </div>
+  <div class="phase p5">
+    <div class="dates">FASE 5 · 21 a 22/12</div>
+    <h3>Fechamento e próxima reunião</h3>
+    <p>Balanço do mês. Reunião em 22/12, às 10h30, para planejar os próximos 15 dias com base no que funcionou.</p>
+  </div>
+  <div class="phase p6">
+    <div class="dates">FASE 6 · após 22/12</div>
+    <h3>Não discutido nesta reunião</h3>
+    <p>Definido na reunião de 22/12.</p>
+  </div>
+</section>
+
+<!-- 04 DIAS -->
+<section>
+  <h2><span class="n">04</span>Dia a dia</h2>
+  <p class="small">Cada dia já vem com a copy pronta por canal — é só copiar. Trocar só o que está entre [colchetes].</p>
+
+  <div class="day">
+    <div class="head"><span class="date">QUA 9/12</span><h3>Início da antecipação</h3><span class="func">Função: anunciar</span></div>
+    <div class="ch"><span class="ch-label feed">Feed</span><span class="copy">“Segunda, 14/12, às 12h, a Lali abre a primeira leva. A gente testou cada peça no treino antes de vender — e a partir de amanhã você acompanha tudo por aqui.”<br><i>Sem mostrar a peça inteira. Salvar o post.</i></span></div>
+    <div class="ch"><span class="ch-label stories">Stories</span><span class="copy"><span class="step">1. “Faltam 5 dias.” — recorte da peça</span><span class="step">2. “Segunda, 14/12, 12h.”</span><span class="step">3. “Quer ver antes de todo mundo? Entra no grupo VIP.”</span></span></div>
+    <div class="ch"><span class="ch-label stories">Stories</span><span class="copy">Lavagem/teste, quando as peças chegarem: “Chegou. Antes de vender, a gente lava, seca e testa. Se não passar, não vai para a venda.”</span></div>
+    <div class="ch"><span class="ch-label vip">Grupo VIP</span><span class="copy">“A gente lança segunda, 14/12, às 12h. Vocês escolhem: qual peça eu testo no treino de amanhã? Vota aqui — a mais votada vai para a corrida comigo.”</span></div>
+    <div class="ch"><span class="ch-label trafego">Tráfego</span><span class="copy">Impulsionamento de teste nos primeiros conteúdos publicados.</span></div>
+  </div>
+
+  <div class="day">
+    <div class="head"><span class="date">QUI 10/12</span><h3>Primeiro review</h3><span class="func">Função: prova 1 — corrida</span></div>
+    <div class="ch"><span class="ch-label vip">Grupo VIP</span><span class="copy">“Testei a [peça escolhida] na corrida hoje. Olhei se desce, se marca, se incomoda no movimento. [Resultado em 1 frase]. Amanhã tem musculação — e segunda, 14/12 às 12h, abre a venda.”</span></div>
+    <div class="ch"><span class="ch-label stories">Stories</span><span class="copy">“Ontem no VIP: review da corrida com a [peça]. Hoje tem musculação. Lançamento segunda, 14/12, 12h.”</span></div>
+    <div class="ch"><span class="ch-label trafego">Tráfego</span><span class="copy">Continua o teste de impulsionamento.</span></div>
+  </div>
+
+  <div class="day">
+    <div class="head"><span class="date">SEX 11/12</span><h3>Escolha dos 3 posts e início do impulsionamento</h3><span class="func">Função: prova decisiva</span></div>
+    <div class="ch"><span class="ch-label feed">Feed</span><span class="copy">“Detalhe que só quem treina repara: costura, tecido e caimento. Essa é a [peça]. Segunda, 14/12, às 12h, por direct e WhatsApp. As primeiras [X] compras ganham a meia de cano alto.”</span></div>
+    <div class="ch"><span class="ch-label vip">Grupo VIP</span><span class="copy">“Hoje foi agachamento. Olhei de frente e de costas, com luz forte: [não ficou transparente / o cós ficou no lugar]. Se ficasse transparente, essa peça não entrava.”</span></div>
+    <div class="ch"><span class="ch-label stories">Stories</span><span class="copy">“Review de hoje no VIP. Segunda, 14/12, 12h — entra no grupo VIP.”</span></div>
+    <div class="ch"><span class="ch-label trafego">Tráfego</span><span class="copy">Escolher os 3 posts com mais engajamento recente. Início da campanha, 11 a 20/12.</span></div>
+  </div>
+
+  <div class="day">
+    <div class="head"><span class="date">SÁB 12/12</span><h3>Review de spinning</h3><span class="func">Função: prova 3</span></div>
+    <div class="ch"><span class="ch-label vip">Grupo VIP</span><span class="copy">“Aula de spinning com o short. Testei se aguenta o selim sem incomodar e se fica no lugar. [Resultado em 1 frase].”</span></div>
+    <div class="ch"><span class="ch-label stories">Stories</span><span class="copy">“Hoje foi spinning. O short passou no teste do selim. Segunda, 14/12, 12h.”</span></div>
+  </div>
+
+  <div class="day">
+    <div class="head"><span class="date">DOM 13/12</span><h3>Véspera do lançamento</h3><span class="func">Função: escolha + contagem</span></div>
+    <div class="ch"><span class="ch-label stories">Stories</span><span class="copy">“Amanhã, 12h. Link do grupo VIP aqui — a primeira leva é limitada.”</span></div>
+    <div class="ch"><span class="ch-label vip">Grupo VIP</span><span class="copy">“Amanhã, 12h, abre. Qual peça vocês querem ver primeiro? Vota — a mais votada abre o dia.”</span></div>
+  </div>
+
+  <div class="day">
+    <div class="head"><span class="date">SEG 14/12</span><h3>Lançamento às 12h</h3><span class="func">Função: abrir e vender</span></div>
+    <div class="ch"><span class="ch-label stories">Stories</span><span class="copy"><span class="step">Manhã: “Hoje, 12h. Faltam poucas horas.”</span><span class="step">12h: “Abriu. Para comprar: chama no direct ou no WhatsApp. As primeiras [X] compras ganham a meia de cano alto.”</span></span></div>
+    <div class="ch"><span class="ch-label feed">Feed</span><span class="copy">“Está no ar. [Peças + preço, quando definido]. Compra por direct ou WhatsApp. Primeira leva limitada.”</span></div>
+    <div class="ch"><span class="ch-label vip">Grupo VIP</span><span class="copy">“Abriu para vocês primeiro: [peças]. As primeiras [X] compras ganham a meia. Manda ‘quero’ aqui ou no direct.”</span></div>
+    <div class="ch"><span class="ch-label trafego">Tráfego</span><span class="copy">Campanha de visualizações rodando.</span></div>
+  </div>
+
+  <div class="day">
+    <div class="head"><span class="date">TER 15/12</span><h3>Pós-lançamento</h3><span class="func">Função: prova social</span></div>
+    <div class="ch"><span class="ch-label stories">Stories</span><span class="copy">“Embalando o pedido da [nome, com autorização]. Sai hoje.”</span></div>
+    <div class="ch"><span class="ch-label vip">Grupo VIP</span><span class="copy">“As compras de hoje, com autorização das clientes. Ainda dá para pedir por direct ou WhatsApp.”</span></div>
+  </div>
+
+  <div class="day">
+    <div class="head"><span class="date">QUA 16 a SÁB 19/12</span><h3>Prova social</h3><span class="func">Função: mostrar quem comprou</span></div>
+    <div class="ch"><span class="ch-label stories">Stories</span><span class="copy">Foto/vídeo entregando a peça. Cliente usando, com autorização. Dúvidas do direct respondidas em vídeo curto — 1 por story.</span></div>
+    <div class="ch"><span class="ch-label feed">Feed</span><span class="copy">“[Nome] treinando com a [peça]. Ela comprou no lançamento e autorizou postar. Ainda dá para pedir por direct ou WhatsApp — enquanto durar o estoque.”<br><i>Em dias alternados.</i></span></div>
+    <div class="ch"><span class="ch-label vip">Grupo VIP</span><span class="copy">Enquete: “Qual o próximo review que vocês querem ver?”</span></div>
+  </div>
+
+  <div class="day">
+    <div class="head"><span class="date">DOM 20/12</span><h3>Último dia do impulsionamento</h3><span class="func">Função: fechamento</span></div>
+    <div class="ch"><span class="ch-label stories">Stories</span><span class="copy">“Último dia do impulsionamento. Estoque restante: [quantidade real]. Sem promessa de reposição.”</span></div>
+    <div class="ch"><span class="ch-label trafego">Tráfego</span><span class="copy">Fim da campanha de visualizações. Registrar o resultado de cada post.</span></div>
+  </div>
+
+  <div class="day">
+    <div class="head"><span class="date">SEG 21 e TER 22/12</span><h3>Fechamento e reunião</h3><span class="func">Função: balanço</span></div>
+    <div class="ch"><span class="ch-label stories">Stories</span><span class="copy">“Últimas unidades. Direct ou WhatsApp.”</span></div>
+    <div class="ch"><span class="ch-label vip">Grupo VIP</span><span class="copy">“Balanço do mês: o que funcionou, o que vocês mais pediram. O que querem ver no próximo ciclo? Vota — a reunião é dia 22, 10h30.”</span></div>
+    <div class="ch"><span class="ch-label trafego">Tráfego</span><span class="copy">Dia 22, às 10h30: reunião de planejamento dos próximos 15 dias.</span></div>
+  </div>
+</section>
+
+
+<!-- 05 TRÁFEGO -->
+<section>
+  <h2><span class="n">05</span>Tráfego: impulsionamento do Instagram</h2>
+
+  <div class="rules">
+    <div class="rule"><b>Objetivo:</b> visualizações no perfil, pelo botão Promover do Instagram. Não é campanha de conversão. O objetivo é que as pessoas conheçam a marca e formar públicos quentes.</div>
+    <div class="rule"><b>Públicos quentes:</b> quem visitou o perfil e interagiu com os posts. Esse público serve para medir o que performa e orientar os próximos impulsionamentos. Tráfego profissional não entra em dezembro.</div>
+    <div class="rule"><b>Público:</b> mulheres de 30 a 55 anos com interesse em fitness. Mesmo público para os 3 posts.</div>
+    <div class="rule"><b>Localização:</b> estado de São Paulo para começar. A ampliação para outras regiões será discutida na reunião de 22/12.</div>
+    <div class="rule"><b>Quem paga:</b> as sócias. Sugestão de investimento mensal: <b>R$ 800 a R$ 1.000</b>, a confirmar.</div>
+    <div class="rule"><b>Posts:</b> os 3 posts com maior engajamento recente, escolhidos em 11/12.</div>
+    <div class="rule"><b>Período:</b> 10 dias, de 11 a 20/12.</div>
+  </div>
+
+  <h3 style="margin-top:24px">Divisão do investimento</h3>
+  <div class="formula">
+    <div><span class="k">Por post:</span> investimento mensal ÷ 3</div>
+    <div><span class="k">Por dia, por post:</span> (investimento mensal ÷ 3) ÷ 10</div>
+    <div><span class="k">Por dia, somando os 3 posts:</span> investimento mensal ÷ 10</div>
+  </div>
+
+  <h3 style="margin-top:20px">Exemplo ilustrativo com R$ 800 e R$ 1.000 por mês</h3>
+  <table>
+    <tr><th>Item</th><th>R$ 800 por mês</th><th>R$ 1.000 por mês</th></tr>
+    <tr><td>Investimento por post no período</td><td class="num">R$ 266,67</td><td class="num">R$ 333,33</td></tr>
+    <tr><td>Investimento diário por post</td><td class="num">R$ 26,67</td><td class="num">R$ 33,33</td></tr>
+    <tr><td>Investimento diário somando os 3 posts</td><td class="num">R$ 80,00</td><td class="num">R$ 100,00</td></tr>
+  </table>
+  <p style="color:var(--muted);font-size:13px;margin-top:8px">O valor real será substituído quando as sócias definirem o investimento mensal.</p>
+
+  <h3 style="margin-top:24px">Teste inicial, 9 e 10/12</h3>
+  <p>Impulsionar os primeiros conteúdos publicados para entender quais chamam mais atenção. Esse teste orienta a escolha dos 3 posts em 11/12.</p>
+
+  <div class="callout ok">
+    <p>O tráfego profissional não começa em dezembro. Os primeiros posts impulsionados servem para entender o que melhor performa para a Lali e, a partir disso, modular os próximos impulsionamentos.</p>
+  </div>
+</section>
+
+<!-- 06 SITE -->
+<section>
+  <h2><span class="n">06</span>Site</h2>
+  <p>O site está em construção. Nenhuma ação de site entra neste período. A compra acontece por direct e WhatsApp, e a estrutura de site entra no próximo ciclo.</p>
+</section>
+
+
+<!-- 07 SEQUÊNCIA -->
+<section>
+  <h2><span class="n">07</span>Sequência de antecipação — função por dia</h2>
+  <p class="small">A antecipação não é “postar todo dia”. Cada dia tem uma função — se um dia cair, a função precisa ser coberta no dia seguinte, não simplesmente pulada.</p>
+  <table>
+    <tr><th>Dia</th><th>Função</th><th>Prova que entrega</th></tr>
+    <tr><td class="num">9/12</td><td>Anunciar + curiosidade</td><td>Data e hora fixadas; peça só em recorte</td></tr>
+    <tr><td class="num">10/12</td><td>Prova 1 — corrida</td><td>Peça testada em movimento, escolhida pelo VIP</td></tr>
+    <tr><td class="num">11/12</td><td>Prova decisiva — musculação</td><td>Teste de transparência no agachamento; escolha dos 3 posts para impulsionar</td></tr>
+    <tr><td class="num">12/12</td><td>Prova 3 — spinning</td><td>Short no selim, sem incomodar</td></tr>
+    <tr><td class="num">13/12</td><td>Véspera — escolha + contagem</td><td>VIP escolhe a peça de abertura; link do VIP nos stories</td></tr>
+    <tr><td class="num">14/12</td><td>Abertura</td><td>Venda por direct/WhatsApp às 12h; primeira leva anunciada no VIP</td></tr>
+    <tr><td class="num">15–19/12</td><td>Prova social</td><td>Compras, entregas e clientes usando, com autorização</td></tr>
+    <tr><td class="num">20–22/12</td><td>Fechamento</td><td>Estoque real, fim do impulsionamento, balanço e próxima pauta</td></tr>
+  </table>
+</section>
+
+<!-- 09 CHECKLIST PRODUÇÃO -->
+<section>
+  <h2><span class="n">08</span>Checklist de produção consolidado — por treino / dia de gravação</h2>
+  <p class="small">Em vez de uma lista por dia de post, tudo agrupado pelo momento em que Mari/Van já estão treinando. Gravar uma vez, usar em VIP + stories + feed.</p>
+
+  <h3>9/12 — Anúncio (sem depender das peças)</h3>
+  <ul class="checklist">
+    <li>Foto/recorte da peça (sem mostrar inteira) — para feed 9/12 e stories de contagem</li>
+    <li>Vídeo curto anunciando 14/12, 12h — para feed/stories</li>
+    <li>Enquete do VIP pronta: “qual peça testo amanhã?”</li>
+    <li>Assim que as peças chegarem: gravar lavagem → secagem → resultado, em 3 takes curtos</li>
+  </ul>
+
+  <h3 style="margin-top:20px">10/12 — Corrida</h3>
+  <ul class="checklist">
+    <li>Vídeo do review em corrida com a peça escolhida na enquete — VIP primeiro</li>
+    <li>Take de detalhe: cós, tecido, se desce/marca em movimento</li>
+    <li>Foto da peça após o treino, para os stories do dia seguinte</li>
+  </ul>
+
+  <h3 style="margin-top:20px">11/12 — Musculação (o teste mais importante)</h3>
+  <ul class="checklist">
+    <li>Vídeo do agachamento de frente e de costas, com luz forte — prova de não-transparência</li>
+    <li>Close de costura, tecido e caimento — para o post do feed</li>
+    <li>Foto da legging em agachamento, para reaproveitar como prova no feed 15–19/12</li>
+    <li>Escolher os 3 posts com mais engajamento para o impulsionamento (11–20/12)</li>
+  </ul>
+
+  <h3 style="margin-top:20px">12/12 — Spinning</h3>
+  <ul class="checklist">
+    <li>Vídeo do review com short na aula de spinning — foco no selim / conforto</li>
+    <li>Take do short em movimento, sem subir</li>
+  </ul>
+
+  <h3 style="margin-top:20px">14/12 — Lançamento</h3>
+  <ul class="checklist">
+    <li>Foto das peças para o post de lançamento (12h)</li>
+    <li>Stories da manhã: contagem “faltam poucas horas”</li>
+    <li>Stories 12h: abertura + como comprar (direct/WhatsApp)</li>
+  </ul>
+
+  <h3 style="margin-top:20px">15 a 19/12 — Prova social (captar no fluxo, não gravar do zero)</h3>
+  <ul class="checklist">
+    <li>Vídeo embalando pedido + registro de envio — 15/12</li>
+    <li>Foto/vídeo entregando a peça, com autorização — 16 a 19/12</li>
+    <li>Cliente usando a peça, com autorização — para feed em dias alternados</li>
+    <li>Print/resposta das dúvidas do direct, respondidas em vídeo curto</li>
+  </ul>
+</section>
+
+<!-- 10 REFERÊNCIAS -->
+<section>
+  <h2><span class="n">09</span>Referências e formatos em alta — 09/12/2026</h2>
+  <p class="small">Referência é para adaptar formato, gancho e prova — não para copiar texto, preço ou identidade. Todas são marcas do mesmo segmento (moda fitness feminina) com o mesmo argumento central da Lali: legging que não fica transparente no agachamento. Validar novamente antes de usar — tendência de Reels dura 2 a 3 semanas.</p>
+
+  <div class="ref">
+    <h3>1. Lize Fitwear — @lizefitwear</h3>
+    <p><b>O que copiar (o formato):</b> página da legging Hype com o teste explícito — “não fica transparente, mesmo no agachamento”, canelado blackout, cós alto. Prova técnica antes da promessa.</p>
+    <p><b>Como adaptar para a Lali:</b> o review de 11/12 pode usar a mesma estrutura: agachamento de costas, luz forte, texto na tela “não ficou transparente”. Sem precisar de estúdio.</p>
+    <p><a href="https://lizefitwear.com.br/produtos/legging-hype-cor-caramelo-canelado-glow1/" target="_blank" rel="noopener noreferrer">lizefitwear.com.br — Legging Hype</a></p>
+  </div>
+
+  <div class="ref">
+    <h3>2. Aversa Fit — @aversafit</h3>
+    <p><b>O que copiar (o formato):</b> a legging Move é vendida pela dor — “você agacha e já sabe: ficou transparente de novo” — e pelo teste: “a gente agacha de costas, contra a luz forte, antes de qualquer peça ir para a loja. Agacha. Nada aparece.”</p>
+    <p><b>Como adaptar para a Lali:</b> usar a mesma frase de teste no review de musculação (11/12) e na legenda do feed. É exatamente o ritual que a Lali já faz — só faltava nomear.</p>
+    <p><a href="https://move.aversafit.com/" target="_blank" rel="noopener noreferrer">move.aversafit.com — Legging Move</a> · <a href="https://shape.aversafit.com/" target="_blank" rel="noopener noreferrer">shape.aversafit.com — Aversa Shape</a></p>
+  </div>
+
+  <div class="ref">
+    <h3>3. CSN Fitness — @lojacsnfitness</h3>
+    <p><b>O que copiar (o formato):</b> conjunto Evolution com “zero transparência no agachamento”, cós alto duplo que não enrola, e brinde na compra (coqueteleira) — mesma lógica do brinde da Lali (meia de cano alto).</p>
+    <p><b>Como adaptar para a Lali:</b> na hora de comunicar o brinde, mostrar a meia junto com a peça, não só em texto. E no Instagram deles, o dia a dia é envio, bastidor e feedback de cliente — modelo para a fase 15–19/12.</p>
+    <p><a href="https://csnfitness.lojavirtualnuvem.com.br/produtos/elegancetoplegging/" target="_blank" rel="noopener noreferrer">CSN Fitness — Coleção Evolution</a></p>
+  </div>
+
+  <div class="ref">
+    <h3>4. Top Fitness — @topfitness.br</h3>
+    <p><b>O que copiar (o formato):</b> reel só tipográfico, fundo preto: “LEGGING QUE NÃO FICA TRANSPARENTE É PAZ NO AGACHAMENTO.” Legenda: “Agachou, olhou no espelho… e ficou tranquila?” Nenhum produto aparece — só a dor e a paz.</p>
+    <p><b>Como adaptar para a Lali:</b> um story/feed simples de texto para 11/12, como reforço do review. Custo zero de produção, e fala direto com mulheres 30–55.</p>
+    <p><a href="https://www.instagram.com/reel/DfiFpQmhscZ/" target="_blank" rel="noopener noreferrer">instagram.com/reel/DfiFpQmhscZ — Top Fitness</a></p>
+  </div>
+
+  <div class="ref">
+    <h3>5. CONTT.s Fitness</h3>
+    <p><b>O que copiar (o formato):</b> “quem veste CONTT.s” — clientes reais usando, com zero transparência e compressão que modela. Prova social como vitrine, não como depoimento solto.</p>
+    <p><b>Como adaptar para a Lali:</b> o feed de 16–19/12 pode seguir esse modelo: cliente real + peça + treino que ela faz, sempre com autorização.</p>
+    <p><a href="https://www.conttsfitness.com.br/" target="_blank" rel="noopener noreferrer">conttsfitness.com.br</a></p>
+  </div>
+
+  <h3 style="margin-top:24px">Formatos em alta nesta semana (fitness, 5–8/12/2026)</h3>
+  <p class="small">Fontes: Volume — fitness em 05/12/2026; Chatfuel — Trends do Instagram Reels, atualizado em 08/12/2026. Para lojas online, a recomendação da semana era o formato “Não sei o que te dar de Natal. Eu:” — não usar aqui, porque a Lali não vende presente de Natal neste ciclo.</p>
+  <table>
+    <tr><th>Formato</th><th>Por que funciona</th><th>Onde usar na Lali</th></tr>
+    <tr><td>Antes/depois em 1–3s no início</td><td>Prova visual imediata, antes da explicação</td><td>11/12: antes (legging comum, transparente) → depois (Lali, agachamento) — sem citar marca concorrente</td></tr>
+    <tr><td>Demo em cortes rápidos, com repetições na tela</td><td>Mostra o teste, não só fala dele</td><td>10–12/12: 1 repetição limpa por exercício, com o nome do treino na tela</td></tr>
+    <tr><td>Prova primeiro, depois a rotina</td><td>Quem assiste já viu que funciona</td><td>11/12: abrir com o agachamento, depois explicar tecido/cós</td></tr>
+    <tr><td>Freeze com setas/círculos no movimento</td><td>Vira um diagrama salvável</td><td>11/12: pausar no agachamento e marcar cós + tecido na tela</td></tr>
+  </table>
+  <p class="small">Fontes: <a href="https://tryvolume.app/working/fitness/2026-12-05" target="_blank" rel="noopener noreferrer">tryvolume.app — fitness, 05/12/2026</a> · <a href="https://chatfuel.com/pt/blog/instagram-reels-trends" target="_blank" rel="noopener noreferrer">chatfuel.com — Trends Reels, 08/12/2026</a></p>
+</section>
+
+<!-- 11 REAPROVEITAMENTO -->
+<section>
+  <h2><span class="n">10</span>Reaproveitamento</h2>
+  <table>
+    <tr><th>Conteúdo original</th><th>Vira</th><th>Quando</th></tr>
+    <tr><td>Vídeo da lavagem/teste (9/12)</td><td>Prova de cuidado no feed / stories de prova social</td><td>15–19/12</td></tr>
+    <tr><td>Review de corrida (10/12)</td><td>Story “relembrando o teste” + escolha dos 3 posts para impulsionar</td><td>11/12</td></tr>
+    <tr><td>Agachamento com luz forte (11/12)</td><td>Imagem de prova no feed de prova social; freeze com setas</td><td>16–19/12</td></tr>
+    <tr><td>Review de spinning (12/12)</td><td>Conteúdo para enquete “próximo review” no VIP</td><td>16–19/12</td></tr>
+    <tr><td>Foto das peças do lançamento (14/12)</td><td>Post “últimas unidades”</td><td>20–21/12</td></tr>
+    <tr><td>Vídeo embalando pedido (15/12)</td><td>Bastidor para a reunião de 22/12 — o que funcionou no pós-venda</td><td>22/12</td></tr>
+    <tr><td>Clientes usando, com autorização (16–19/12)</td><td>Base para os próximos 15 dias, a definir em 22/12</td><td>Após 22/12</td></tr>
+  </table>
+  <div class="callout">
+    <p><b>Para atualizar em 11/12 (48–72h antes do lançamento):</b> revalidar os formatos da seção 10 e os 3 posts escolhidos para impulsionamento, com os números reais de engajamento de 9–10/12. Se um formato esfriou, trocar só o formato — a copy e a função do dia continuam.</p>
+  </div>
+</section>
+
+
+<!-- CLOSING -->
+<div class="closing">
+  <p><b>Próxima reunião:</b> 22/12, às 10h30. Antes dela, a Lali já terá os números de visualização e as respostas das decisões em aberto.</p>
+</div>
+
+<footer>Flix · Lali Sports · dezembro 2026</footer>
+
+</div>
+</body>
+</html>
